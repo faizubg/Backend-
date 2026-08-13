@@ -1,3 +1,4 @@
+const path = require('path');
 const dotenv = require('dotenv');
 // Load env vars FIRST before anything else
 dotenv.config({ path: './config/config.env' });
@@ -32,6 +33,10 @@ if (process.env.NODE_ENV === 'development') {
 
 // File uploading
 app.use(fileUpload());
+
+
+// Set static folder
+app.use(express.static(path.join(__dirname, 'public')));
 
 
 // Mount routers
