@@ -18,6 +18,9 @@ const courses = require('./routes/courses');
 const app = express();
 
 
+const auth = require('./routes/auth');
+
+
 
 // Body parser
 app.use(express.json());
@@ -42,6 +45,7 @@ app.use(express.static(path.join(__dirname, 'public')));
 // Mount routers
 app.use('/api/v1/bootcamps', bootcamps);
 app.use('/api/v1/courses', courses);
+app.use('/api/v1/auth', auth);
 
 
 
