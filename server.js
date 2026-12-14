@@ -4,6 +4,7 @@ const dotenv = require('dotenv');
 dotenv.config({ path: './config/config.env' });
 const express = require('express');
 const fileUpload = require('express-fileupload');
+const cookieParser = require('cookie-parser');
 const logger = require('./middleware/logger');
 const morgan = require('morgan');
 const connectDB = require('./config/db');
@@ -24,10 +25,16 @@ const auth = require('./routes/auth');
 
 // Body parser
 app.use(express.json());
+
+// Cookie parser
+app.use(cookieParser());
+
+
 // development logging middleware
 if (process.env.NODE_ENV === 'development') {
     app.use(morgan('dev'));
 }
+
 
 //Dev logging middleware
 if (process.env.NODE_ENV === 'development') {
